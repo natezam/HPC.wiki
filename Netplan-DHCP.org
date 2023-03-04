@@ -1,5 +1,5 @@
 Problem Statement
-Normal DHCP will send a DHCPrelease upon rebooting or shutdown of the system.  The DHCPrelease would cause our system to obtain a new IP address each reboot or shutdown (hostname unaffected).  This is normal for DHCP; however, we [AMD engineers] do not want a new IP every time.  
+Normal DHCP will send a DHCPrelease upon rebooting or shutdown of the system.  The DHCPrelease would cause our system to obtain a new IP address each reboot or shutdown (hostname unaffected).  This is normal for DHCP; however, we [engineers] do not want a new IP every time.  
  
 The Fix to prevent a new IP address each reboot
 This fix will only apply to Ubuntu 18.04 and newer.  This does not apply to 16.04 (mostly Oberon, Oberon+, and Robin images)
