@@ -20,4 +20,5 @@ Type Y save
 # sudo reboot
  
  
+![image](https://user-images.githubusercontent.com/80921767/222896393-e635861f-9375-4531-ae41-572c3aba591a.png)
 
