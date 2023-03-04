@@ -1,0 +1,22 @@
+If you are an OpenBMC board user and have experienced IP changes or DNS issues with it, this is a PSA for you. Please pass this along to your friends and colleagues that may be impacted by this.
+ 
+Issue:
+ 
+Your OpenBMC-based BMC may be unreachable by DNS name after rebooting, and when DNS works again the IP has changed.
+ 
+Cause:
+ 
+OpenBMC, by default, sends a DHCPRELEASE on shutdown. This causes the DHCP server to mark its lease as “free”, and makes it highly likely that the BMC negotiates a brand new IP on boot. When the BMC negotiates a new IP, its hostname is updated on the DNS servers immediately, but your client will have the previous DNS record cached locally for some time, meaning that the client will NOT query DNS for the new record unless specifically told to OR until the record expires (usually an hour).
+ 
+Fix:
+ 
+You can mark the BMC’s interface as “critical”, which will prevent networkd from releasing the IP on shutdown. Do this with a oneliner:
+ 
+echo “CriticalConnection=true” >> /etc/systemd/network/00-bmc-eth0.network
+ 
+Or edit that file manually to look like this:
+ 
+ 
+ 
+ 
+And tada, your BMC will not ask for a new IP on reboots. This is essentially the same fix that Christopher Conley identified for Ubuntu systems using networkd behind netplan. Thanks Chris!
