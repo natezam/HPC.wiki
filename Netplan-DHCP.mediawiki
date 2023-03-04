@@ -1,0 +1,39 @@
+Problem Statement
+Normal DHCP will send a DHCPrelease upon rebooting or shutdown of the system.  The DHCPrelease would cause our system to obtain a new IP address each reboot or shutdown (hostname unaffected).  This is normal for DHCP; however, we [AMD engineers] do not want a new IP every time.  
+ 
+The Fix to prevent a new IP address each reboot
+This fix will only apply to Ubuntu 18.04 and newer.  This does not apply to 16.04 (mostly Oberon, Oberon+, and Robin images)
+1.	Please goto “/etc/netplan” and edit the “50-cloud-init.yaml” by adding in the yellow highlight below.   Basically match yours to the one below!
+2.	After adding in the line please run the command “ip a” and record the IP address (Note: the IP may change this one time since you need to refresh the netplan!)
+3.	Run the command “netplan apply”
+4.	Run “ip a” again and the IP address should have remained the same!
+5.	Repeat steps 2-4 several more times.  Note: You should see IP stability after the 1st attempt!  
+6.	Reboot a few times to verify the IP address is stable!
+7.	You can also glance at the lease by doing the following command…
+1.	cat /run/system/netif/leases/2
+8.	On your Windows laptop or desktop you will need to run the command “ipconfig /flushdns” to clear your dns cache before you attempt to ssh!
+ 
+ 
+Make your 50-cloud-init.yaml like below…
+# This file is generated from information provided by
+# the datasource.  Changes to it will not persist across an instance.
+# To disable cloud-init's network configuration capabilities, write a file
+# /etc/cloud/cloud.cfg.d/99-disable-network-config.cfg with the following:
+# network: {config: disabled}
+network:
+    renderer: networkd
+    ethernets:
+      id0:
+        match:
+          name: eth*
+        addresses: []
+        critical: true
+        dhcp4: true
+        dhcp-identifier: mac
+        optional: false
+    version: 2 
+ 
+ 
+How did I find this?
+Goto the page https://netplan.io/reference/ and look for the word critical and read the paragraph.  By the way, Ubuntu has been using netplan since Ubuntu 17.04.  Ifup, Ifdown, and dhclient are commands from 16.04 and older Ubuntu (Oberon, Oberon+, Robin and SIE are the only ones using 16.04).  You do not want to run dhclient in addition to netplan as there will be 2 competing dhcp clients!!!   
+
